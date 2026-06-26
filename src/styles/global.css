@@ -1,9 +1,9 @@
 /* Editorial, fast, mobile-first. No web fonts (system stacks = 0 network cost), no JS. */
 
 :root {
-  --ink: #2d2218;
-  --ink-soft: #3a3f48;
-  --muted: #6b7280;
+  --ink: #2d2218;          /* main text — synced with Streamlit tool textColor */
+  --ink-soft: #54493f;     /* secondary text — warm brown-grey from the ink family */
+  --muted: #6f6357;        /* meta text — warm taupe-grey from the ink family */
   --rule: #e6e6e2;
   --rule-soft: #f0f0ec;
   --accent: #557c63;       /* sage green */

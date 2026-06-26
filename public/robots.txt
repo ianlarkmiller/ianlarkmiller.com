@@ -1,0 +1,6 @@
+# Everything is open to crawlers, including AI search/retrieval bots.
+# This site WANTS to be crawled and cited by AI engines.
+User-agent: *
+Allow: /
+
+Sitemap: https://ianlarkmiller.com/sitemap-index.xml

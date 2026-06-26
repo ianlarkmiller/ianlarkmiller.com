@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, ogType = 'website', jsonLd } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const AUTHOR = 'Ian Miller';
+const LINKEDIN = 'https://www.linkedin.com/in/ian-l-miller';
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={AUTHOR} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Ian Miller" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <a class="brand" href="/">Ian Miller</a>
+        <nav class="site-nav">
+          <a href="/">Articles</a>
+          <a href="/about/">About</a>
+          <a href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="shell">
+        <span>© {year} Ian Miller</span>
+        <span>
+          <a href="/">Articles</a>
+          <a href="/about/">About</a>
+          <a href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

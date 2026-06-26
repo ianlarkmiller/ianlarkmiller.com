@@ -1,0 +1,20 @@
+# build output
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# env / logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# local drafts — never publish WIP markdown to the public repo
+src/drafts/

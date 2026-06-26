@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Auto-discover every markdown article so adding a post = dropping a .md file.
+const modules = import.meta.glob('./articles/*.md', { eager: true });
+const articles = Object.values(modules)
+  .map((m) => ({ ...m.frontmatter, url: m.url }))
+  .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+
+const title = 'Ian Miller — AI Search, GEO & SEO';
+const description =
+  'Ian Miller writes about AI search — generative engine optimization (GEO), answer engine optimization (AEO), and SEO. Tested, measured, and honest about what we don’t yet know.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Ian Miller',
+  url: new URL('/', Astro.site).href,
+  jobTitle: 'Senior Content Strategist & SEO',
+  knowsAbout: ['AI search', 'Generative Engine Optimization', 'Answer Engine Optimization', 'SEO', 'Content Strategy'],
+  sameAs: ['https://www.linkedin.com/in/ian-l-miller'],
+};
+
+const fmtDate = (d) =>
+  d ? new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+---
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <main class="shell">
+    <section class="hero">
+      <img class="avatar" src="/headshot.png" width="132" height="132"
+        alt="Ian Miller" />
+      <div>
+        <h1>Ian Miller</h1>
+        <p class="tagline">AI Search &middot; GEO / AEO &middot; SEO</p>
+        <p class="intro">
+          I help brands get surfaced and cited by AI engines like ChatGPT, Perplexity,
+          and Google&rsquo;s AI Overviews &mdash; not just ranked in the ten blue links.
+          I write here about what&rsquo;s actually working in AI search: tested, measured,
+          and honest about what we don&rsquo;t yet know.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="#articles">Read the articles</a>
+          <a class="btn ghost" href="/about/">About me</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <h2 class="section-title">Articles</h2>
+      {articles.length === 0 ? (
+        <p>Articles coming soon.</p>
+      ) : (
+        <ul class="article-list">
+          {articles.map((a) => (
+            <li class="article-card">
+              <a href={a.url}>
+                <h3>{a.title}</h3>
+                <p class="meta">{fmtDate(a.pubDate)}</p>
+                {a.description && <p class="dek">{a.description}</p>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </main>
+</BaseLayout>
